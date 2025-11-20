@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulateur Financier</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>💰 Simulateur Financier</h1>
+            <div class="header-actions">
+                <button class="btn btn-secondary" onclick="StorageManager.uploadJSON()">📁 Importer</button>
+                <button class="btn btn-secondary" onclick="StorageManager.downloadJSON()">💾 Exporter</button>
+                <button class="btn btn-secondary" onclick="app.reset()">🔄 Réinitialiser</button>
+                <button class="btn btn-secondary" onclick="app.toggleDeleteMode()" id="btn-delete-mode">🗑️ Mode Suppression</button>
+                <button class="btn btn-primary" onclick="app.runSimulation()">▶️ Calculer</button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="block-category">
+                    <div class="category-title">💰 Revenus</div>
+                    <div class="block-item" draggable="true" data-type="salary">
+                        <span class="icon">💰</span>
+                        <span class="name">Salaire</span>
+                    </div>
+                </div>
+
+                <div class="block-category">
+                    <div class="category-title">🏦 Comptes</div>
+                    <div class="block-item" draggable="true" data-type="account">
+                        <span class="icon">🏦</span>
+                        <span class="name">Compte</span>
+                    </div>
+                </div>
+
+                <div class="block-category">
+                    <div class="category-title">💸 Dépenses</div>
+                    <div class="block-item" draggable="true" data-type="expenses">
+                        <span class="icon">💸</span>
+                        <span class="name">Dépenses</span>
+                    </div>
+                </div>
+
+                <div class="block-category">
+                    <div class="category-title">📊 Investissements</div>
+                    <div class="block-item" draggable="true" data-type="stocks">
+                        <span class="icon">📈</span>
+                        <span class="name">Actions</span>
+                    </div>
+                    <div class="block-item" draggable="true" data-type="crypto">
+                        <span class="icon">₿</span>
+                        <span class="name">Crypto</span>
+                    </div>
+                    <div class="block-item" draggable="true" data-type="real-estate">
+                        <span class="icon">🏠</span>
+                        <span class="name">Immobilier</span>
+                    </div>
+                </div>
+
+                <div class="block-category">
+                    <div class="category-title">💰 Épargne</div>
+                    <div class="block-item" draggable="true" data-type="savings">
+                        <span class="icon">🏦</span>
+                        <span class="name">Épargne</span>
+                    </div>
+                </div>
+
+                <div class="block-category">
+                    <div class="category-title">💳 Prêts</div>
+                    <div class="block-item" draggable="true" data-type="loan">
+                        <span class="icon">💳</span>
+                        <span class="name">Prêt</span>
+                    </div>
+                </div>
+
+                <div class="block-category">
+                    <div class="category-title">🔀 Utilitaires</div>
+                    <div class="block-item" draggable="true" data-type="splitter">
+                        <span class="icon">🔀</span>
+                        <span class="name">Répartiteur</span>
+                    </div>
+                    <div class="block-item" draggable="true" data-type="merger">
+                        <span class="icon">🔗</span>
+                        <span class="name">Fusionneur</span>
+                    </div>
+                    <div class="block-item" draggable="true" data-type="gate">
+                        <span class="icon">🚪</span>
+                        <span class="name">Portail</span>
+                    </div>
+                    <div class="block-item" draggable="true" data-type="recurring">
+                        <span class="icon">🔄</span>
+                        <span class="name">Récurrent</span>
+                    </div>
+                    <div class="block-item" draggable="true" data-type="switch">
+                        <span class="icon">🔘</span>
+                        <span class="name">Interrupteur</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Canvas -->
+            <div class="canvas" id="canvas">
+                <div class="canvas-grid" id="canvas-grid"></div>
+                <div id="canvas-content">
+                    <svg id="connections"></svg>
+                </div>
+            </div>
+
+            <!-- Stats Panel -->
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-label">📅 Période</div>
+                    <div class="stat-value" id="stat-period">Mois 0</div>
+                    <div class="stat-subtitle" id="stat-date">Janvier 2025</div>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="stat-item">
+                    <div class="stat-label">💰 Revenus</div>
+                    <div class="stat-value positive" id="stat-income">0 €</div>
+                </div>
+
+                <div class="stat-item">
+                    <div class="stat-label">💸 Dépenses</div>
+                    <div class="stat-value negative" id="stat-expenses">0 €</div>
+                </div>
+
+                <div class="stat-item">
+                    <div class="stat-label">💵 Solde</div>
+                    <div class="stat-value" id="stat-balance">0 €</div>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="stat-item">
+                    <div class="stat-label">🏦 Patrimoine</div>
+                    <div class="stat-value" id="stat-wealth">0 €</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Timeline -->
+        <div class="timeline">
+            <div class="timeline-controls">
+                <div class="timeline-buttons">
+                    <button onclick="app.setDisplayPeriod(0)">⏮️</button>
+                    <button onclick="app.stepBackward()">◀️</button>
+                    <button onclick="app.togglePlay()">▶️</button>
+                    <button onclick="app.stepForward()">▶️</button>
+                    <button onclick="app.setDisplayPeriod(app.config.totalPeriods - 1)">⏭️</button>
+                </div>
+                <div class="timeline-info">
+                    <button class="btn-timeunit" onclick="app.toggleTimeUnit()">
+                        <span id="timeunit-display">Mois</span>
+                    </button>
+                    <span><strong id="period-display">0</strong></span>
+                    <span>/</span>
+                    <span><strong id="period-max">359</strong></span>
+                </div>
+            </div>
+            <div class="timeline-slider">
+                <input type="range" class="slider" id="timeline-slider" min="0" max="359" value="0" step="1" />
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de configuration -->
+    <div id="config-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Configuration</h2>
+                <span class="modal-close" onclick="app.closeModal()">×</span>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- Contenu dynamique -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="app.closeModal()">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/blocks/salary.js"></script>
+    <script src="js/blocks/account.js"></script>
+    <script src="js/blocks/expenses.js"></script>
+    <script src="js/blocks/stocks.js"></script>
+    <script src="js/blocks/crypto.js"></script>
+    <script src="js/blocks/real-estate.js"></script>
+    <script src="js/blocks/savings.js"></script>
+    <script src="js/blocks/loan.js"></script>
+    <script src="js/blocks/splitter.js"></script>
+    <script src="js/blocks/merger.js"></script>
+    <script src="js/blocks/gate.js"></script>
+    <script src="js/blocks/recurring.js"></script>
+    <script src="js/blocks/switch.js"></script>
+    <script src="js/viewport.js"></script>
+    <script src="js/engine.js"></script>
+    <script src="js/connections.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

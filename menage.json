@@ -1,0 +1,166 @@
+{
+  "version": "1.0",
+  "exportedAt": "2025-11-20T13:50:44.884Z",
+  "blocks": [
+    {
+      "id": 1,
+      "type": "salary",
+      "x": 125.55555555555556,
+      "y": -25.33333333333333,
+      "params": {
+        "amount": 2500,
+        "increase": 0
+      }
+    },
+    {
+      "id": 2,
+      "type": "salary",
+      "x": 333.3333333333333,
+      "y": -24.22222222222222,
+      "params": {
+        "amount": 4000,
+        "increase": 0
+      }
+    },
+    {
+      "id": 4,
+      "type": "merger",
+      "x": 228,
+      "y": 159.55555555555554,
+      "params": {}
+    },
+    {
+      "id": 10,
+      "type": "account",
+      "x": 229.22222222222223,
+      "y": 367.8888888888889,
+      "params": {
+        "interest": 0
+      }
+    },
+    {
+      "id": 14,
+      "type": "recurring",
+      "x": 656.0555555555557,
+      "y": 587.2539682539682,
+      "params": {
+        "amount": 2500
+      }
+    },
+    {
+      "id": 31,
+      "type": "expenses",
+      "x": 658.063492063492,
+      "y": 804.968253968254,
+      "params": {
+        "amount": 2000,
+        "increase": 2
+      }
+    },
+    {
+      "id": 37,
+      "type": "recurring",
+      "x": 25.094516594516847,
+      "y": 570.1322843822844,
+      "params": {
+        "amount": 2500
+      }
+    },
+    {
+      "id": 39,
+      "type": "loan",
+      "x": -59.511405261405,
+      "y": 766.7525252525253,
+      "params": {
+        "maxAmount": 400000,
+        "rate": 3.5,
+        "years": 25,
+        "oneTimeOnly": true
+      }
+    },
+    {
+      "id": 49,
+      "type": "switch",
+      "x": -231.57936507936495,
+      "y": 558.0396825396825,
+      "params": {
+        "active": true
+      }
+    },
+    {
+      "id": 62,
+      "type": "real-estate",
+      "x": -100.00813075813056,
+      "y": 1026.3882783882789,
+      "params": {
+        "price": 400000,
+        "downPaymentPercent": 0,
+        "appreciation": 4,
+        "rent": 0,
+        "expenses": 200
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": 1,
+      "fromPort": "out",
+      "to": 4,
+      "toPort": "in1"
+    },
+    {
+      "from": 2,
+      "fromPort": "out",
+      "to": 4,
+      "toPort": "in3"
+    },
+    {
+      "from": 4,
+      "fromPort": "out",
+      "to": 10,
+      "toPort": "in"
+    },
+    {
+      "from": 10,
+      "fromPort": "withdraw",
+      "to": 14,
+      "toPort": "withdraw"
+    },
+    {
+      "from": 14,
+      "fromPort": "out",
+      "to": 31,
+      "toPort": "in"
+    },
+    {
+      "from": 10,
+      "fromPort": "withdraw",
+      "to": 37,
+      "toPort": "withdraw"
+    },
+    {
+      "from": 37,
+      "fromPort": "out",
+      "to": 39,
+      "toPort": "in"
+    },
+    {
+      "from": 49,
+      "fromPort": "out",
+      "to": 39,
+      "toPort": "borrow"
+    },
+    {
+      "from": 39,
+      "fromPort": "out",
+      "to": 62,
+      "toPort": "loan"
+    }
+  ],
+  "config": {
+    "totalPeriods": 360,
+    "startDate": "2024-12-31T23:00:00.000Z"
+  },
+  "displayPeriod": 228,
+  "nextId": 64
+}
